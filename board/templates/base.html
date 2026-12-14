@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Доска объявлений</title>
+</head>
+<body>
+    <h1>Доска объявлений</h1>
+
+    <p>
+        <a href="{{ url_for('index') }}">Главная</a> |
+        <a href="{{ url_for('new_ad') }}">Добавить объявление</a>
+    </p>
+
+    <hr>
+
+    {% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Новое объявление</h2>
+
+{% if error %}
+    <p style="color: red;">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+    <p>Заголовок:</p>
+    <input type="text" name="title">
+
+    <p>Описание:</p>
+    <textarea name="description"></textarea>
+
+    <p>Цена:</p>
+    <input type="number" step="0.01" name="price">
+
+    <p>Категория:</p>
+    <select name="category">
+        {% for category in categories %}
+            <option value="{{ category.id }}">{{ category.name }}</option>
+        {% endfor %}
+    </select>
+
+    <p><button type="submit">Добавить</button></p>
+</form>
+{% endblock %}
